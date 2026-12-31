@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RestoCash - Kasir</title>
+    <meta name="theme-color" content="#ef8b3a" />
+    <meta name="description" content="Aplikasi kasir sederhana dengan rekap penjualan makanan dan minuman." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="app-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="app-icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">R</div>
+        <span>Resto<span>Cash</span></span>
+      </div>
+
+      <nav>
+        <button class="nav-item active" data-view="kasir">
+          <span class="nav-icon">▦</span><span>Kasir</span>
+        </button>
+        <button class="nav-item" data-view="rekap">
+          <span class="nav-icon">▥</span><span>Rekap</span>
+        </button>
+        <button class="nav-item" data-view="produk">
+          <span class="nav-icon">◇</span><span>Produk</span>
+        </button>
+      </nav>
+
+      <button class="profile">
+        <div class="avatar">A</div>
+        <div class="profile-copy"><strong>Admin</strong><small>Kasir</small></div>
+        <span>›</span>
+      </button>
+    </aside>
+
+    <main>
+      <section id="kasir-view" class="view active-view">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Titik Penjualan</p>
+            <h1>Kasir</h1>
+          </div>
+          <div class="top-actions">
+            <button class="install-button" id="installButton" type="button">↓ Pasang Aplikasi</button>
+            <button class="icon-button" id="themeButton" title="Ubah tema">◐</button>
+            <span class="time" id="clock"></span>
+          </div>
+        </header>
+
+        <div class="pos-layout">
+          <div class="catalog-panel">
+            <div class="search-row">
+              <label class="search">
+                <span>⌕</span>
+                <input id="searchInput" type="search" placeholder="Cari menu..." />
+              </label>
+            </div>
+            <div class="tabs" id="categoryTabs">
+              <button class="tab active" data-category="Semua">Semua</button>
+              <button class="tab" data-category="Makanan">Makanan</button>
+              <button class="tab" data-category="Minuman">Minuman</button>
+              <button class="tab" data-category="Camilan">Camilan</button>
+            </div>
+            <div class="menu-grid" id="menuGrid"></div>
+          </div>
+
+          <aside class="cart-panel">
+            <div class="cart-heading">
+              <div>
+                <p class="eyebrow">Pesanan saat ini</p>
+                <h2>Pesanan <span id="orderNumber">#001</span></h2>
+              </div>
+              <button class="clear-button" id="clearCart">Hapus</button>
+            </div>
+            <div class="cart-list" id="cartList"></div>
+            <div class="cart-summary">
+              <div><span>Subtotal</span><strong id="subtotal">Rp0</strong></div>
+              <div><span>Pajak (10%)</span><strong id="tax">Rp0</strong></div>
+              <div class="total"><span>Total</span><strong id="total">Rp0</strong></div>
+              <button class="checkout-button" id="checkoutButton" disabled>
+                <span>Bayar Sekarang</span>
+                <strong id="checkoutTotal">Rp0</strong>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="rekap-view" class="view">
+        <header class="topbar">
+          <div><p class="eyebrow">Ringkasan penjualan</p><h1>Rekap Penjualan</h1></div>
+          <button class="secondary-button" id="exportButton">↓ Export CSV</button>
+        </header>
+        <div class="stats-grid">
+          <article class="stat-card orange"><p>Penjualan Hari Ini</p><h3 id="todaySales">Rp0</h3><small id="todayCount">0 transaksi</small></article>
+          <article class="stat-card blue"><p>Penjualan Makanan</p><h3 id="foodSales">Rp0</h3><small id="foodCount">0 item</small></article>
+          <article class="stat-card green"><p>Penjualan Minuman</p><h3 id="drinkSales">Rp0</h3><small id="drinkCount">0 item</small></article>
+        </div>
+        <div class="table-card">
+          <div class="table-heading"><h2>Riwayat Transaksi</h2><select id="historyFilter"><option value="Semua">Semua transaksi</option><option value="Hari Ini">Hari ini</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>No. Pesanan</th><th>Waktu</th><th>Rincian</th><th>Jenis</th><th>Total</th><th>Status</th></tr></thead><tbody id="historyTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="produk-view" class="view">
+        <header class="topbar">
+          <div><p class="eyebrow">Kelola menu</p><h1>Produk</h1></div>
+          <button class="primary-button" id="addProductButton">＋ Tambah Produk</button>
+        </header>
+        <div class="table-card">
+          <div class="table-heading"><h2>Daftar Menu</h2><label class="search product-search"><span>⌕</span><input id="productSearch" type="search" placeholder="Cari produk..." /></label></div>
+          <div class="table-wrap"><table><thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr></thead><tbody id="productTable"></tbody></table></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="paymentDialog">
+      <form method="dialog" id="paymentForm">
+        <div class="dialog-heading"><div><p class="eyebrow">Pembayaran</p><h2>Konfirmasi Pesanan</h2></div><button value="cancel" class="dialog-close" aria-label="Tutup">×</button></div>
+        <div class="payment-total"><span>Total bayar</span><strong id="paymentTotal">Rp0</strong></div>
+        <label>Metode Pembayaran
+          <select id="paymentMethod"><option>Uang Tunai</option><option>Kartu</option><option>QRIS</option></select>
+        </label>
+        <label id="cashLabel">Uang diterima
+          <input id="cashReceived" type="number" min="0" placeholder="0" />
+        </label>
+        <div class="change-row"><span>Kembalian</span><strong id="changeAmount">Rp0</strong></div>
+        <button type="submit" class="checkout-button" id="confirmPayment">Selesaikan Pembayaran</button>
+      </form>
+    </dialog>
+
+    <dialog id="productDialog">
+      <form method="dialog" id="productForm">
+        <div class="dialog-heading"><div><p class="eyebrow">Kelola Produk</p><h2 id="productDialogTitle">Tambah Produk</h2></div><button value="cancel" class="dialog-close" aria-label="Tutup">×</button></div>
+        <input type="hidden" id="productId" />
+        <label>Nama Produk<input id="productName" required placeholder="Contoh: Kopi Susu" /></label>
+        <label>Kategori<select id="productCategory"><option>Makanan</option><option>Minuman</option><option>Camilan</option></select></label>
+        <label>Harga<input id="productPrice" type="number" min="0" required placeholder="15000" /></label>
+        <label>Stok<input id="productStock" type="number" min="0" required placeholder="20" /></label>
+        <button type="submit" class="checkout-button">Simpan Produk</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast"></div>
+    <script src="app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js").catch(error => {
+            console.error("Service worker gagal didaftarkan:", error);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "RestoCash - Kasir",
+  "short_name": "RestoCash",
+  "description": "Aplikasi kasir dengan rekap penjualan makanan dan minuman.",
+  "lang": "id-ID",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f5f7",
+  "theme_color": "#ef8b3a",
+  "icons": [
+    {
+      "src": "app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
