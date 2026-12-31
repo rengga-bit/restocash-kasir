@@ -18,3 +18,5 @@ Service worker dan pemasangan PWA memerlukan HTTPS atau `localhost`.
 - **iPhone/iPad:** buka situs di Safari, tekan **Bagikan**, lalu **Tambahkan ke Layar Utama**.
 
 Setelah situs pernah dibuka online, tampilan aplikasi dapat dibuka kembali saat offline. Data kasir tetap berada di browser perangkat dan tidak tersinkron otomatis ke perangkat lain.
+
+tambahkan fitur printer untuk nota
